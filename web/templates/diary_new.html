@@ -1,0 +1,41 @@
+{{ define "diary_new.html" }}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .Title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+    <a class="btn btn-link" href="/pets/{{ .Pet.ID }}">← 返回主页</a>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="h4">为 {{ .Pet.Name }} 发布日记</h2>
+            {{ if .Error }}<div class="alert alert-danger">{{ .Error }}</div>{{ end }}
+            <form method="post" action="/pets/{{ .Pet.ID }}/diaries" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label">标题</label>
+                    <input class="form-control" name="title" required maxlength="100">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">内容</label>
+                    <textarea class="form-control" rows="6" name="content" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">标签（逗号分隔）</label>
+                    <input class="form-control" name="tags" placeholder="开心,散步,美食">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">图片（可多选）</label>
+                    <input type="file" class="form-control" name="images" accept=".jpg,.jpeg,.png,.gif,.webp" multiple>
+                </div>
+                <button class="btn btn-primary" type="submit">发布</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+{{ end }}

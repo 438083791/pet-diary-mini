@@ -1,0 +1,73 @@
+{{ define "diary_detail.html" }}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .Title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+    <a class="btn btn-link" href="/pets/{{ .Diary.PetID }}">← 返回宠物主页</a>
+    <article class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h1 class="h3">{{ .Diary.Title }}</h1>
+            <p class="text-muted">发布时间：{{ .Diary.PublishedAt.Format "2006-01-02 15:04" }}</p>
+            <p>{{ .Diary.Content }}</p>
+
+            <div class="mb-2">
+                {{ range .Diary.Tags }}
+                <a class="badge text-bg-info text-decoration-none" href="/tags/{{ .Name }}">#{{ .Name }}</a>
+                {{ end }}
+            </div>
+
+            <div class="row g-2">
+                {{ range .Diary.Images }}
+                <div class="col-md-4">
+                    <img src="{{ .ImageURL }}" class="img-fluid rounded" alt="diary image">
+                </div>
+                {{ end }}
+            </div>
+        </div>
+    </article>
+
+    <section class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h2 class="h5">发表评论</h2>
+            <form method="post" action="/diaries/{{ .Diary.ID }}/comments">
+                <div class="mb-3">
+                    <label class="form-label">评论宠物</label>
+                    <select class="form-select" name="from_pet_id" required>
+                        <option value="">请选择</option>
+                        {{ range .Pets }}
+                        <option value="{{ .ID }}">{{ .Name }}</option>
+                        {{ end }}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">评论内容</label>
+                    <textarea class="form-control" name="content" rows="3" maxlength="500" required></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">提交评论</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="h5">评论列表</h2>
+            {{ range .Diary.Comments }}
+            <div class="border rounded p-3 mb-3">
+                <div class="small text-muted mb-2">{{ .FromPet.Name }} · {{ .CreatedAt.Format "2006-01-02 15:04" }}</div>
+                <p class="mb-0">{{ .Content }}</p>
+            </div>
+            {{ else }}
+            <div class="text-muted">暂无评论</div>
+            {{ end }}
+        </div>
+    </section>
+</div>
+</body>
+</html>
+{{ end }}
