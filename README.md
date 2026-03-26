@@ -1,10 +1,8 @@
-
-# pet-diary-mini
-宠物日记-mini
-
-# Pet Diary
+# Pet Diary Mini
 
 基于 Go + Gin + GORM + Bootstrap 的电子宠物日记网站（前后端不分离）。
+
+![界面截图](web/static/home.png)
 
 ## 快速开始
 
